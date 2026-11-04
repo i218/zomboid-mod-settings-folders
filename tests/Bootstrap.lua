@@ -12,8 +12,8 @@ function getFileWriter(path)
 end
 function getText(s) return s end
 function getKeyName(n) return "KEY"..tostring(n) end
-function getMouseX() return 50 end
-function getMouseY() return 50 end
+function getMouseX() return testMouseX or 50 end
+function getMouseY() return testMouseY or 50 end
 function getCore() return {getOptionFontSizeReal=function() return testFontSize or 1 end,getScreenWidth=function() return 1280 end,getScreenHeight=function() return 720 end} end
 UIFont={Small=1,Medium=2,Large=3};BUTTON_HGT=26;FONT_HGT_SMALL=16;UI_BORDER_SPACING=8;INITIAL_Y=8
 function getTextManager() return {getFontHeight=function() return 16 end} end
@@ -150,3 +150,7 @@ function UI:getActiveViewIndex() return self.activeIndex or 1 end
 function UI:getActiveView() return self.viewList[self:getActiveViewIndex()].view end
 function UI:activateView(name) for i,v in ipairs(self.viewList) do if v.name==name then self.activeIndex=i;return end end end
 function MainOptions:onJoypadBeforeDeactivate() self.deactivated=true end
+
+function UI:setCapture(value) self.captured=value end
+function isMouseButtonDown() return testMouseDown==true end
+function getTimestampMs() return testTime or 0 end

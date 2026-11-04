@@ -16,7 +16,8 @@ No Java bridge, Mod Options Workshop dependency, server installation or aircraft
 
 - Use the search box above **New folder** to find sections across every folder, including collapsed folders. Matching ignores case and includes setting labels, source mod names, folder names and IDs. Spaces and underscores are interchangeable. **Ctrl+F** focuses the search; clearing it restores the folder tree.
 - Open Options → Mods. Create a folder with **New folder**.
-- Right-click a section → **Move to folder**. Right-click a folder to rename, reorder or remove it.
+- Right-click a section → **Move to folder**. Long destination menus scroll and stay inside the screen. Right-click a folder to rename, reorder or remove it.
+- Drag a section onto a folder (including Unfiled) to move it. Drag folders above/below other folders to reorder them. Hold near the list edge to scroll while dragging; dropping outside cancels.
 - Click a folder to collapse/expand it; click a section to show its settings. **All sections** shows the complete form.
 - Removing a folder moves its sections to **Unfiled**, without deleting settings.
 - Narrow windows have a **Folders / settings** toggle instead of a permanent sidebar.

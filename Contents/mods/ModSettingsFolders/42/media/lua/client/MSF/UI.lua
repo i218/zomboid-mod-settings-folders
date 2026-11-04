@@ -2,6 +2,7 @@ require "MSF/Capture"
 require "MSF/Store"
 require "MSF/Import"
 require "MSF/ContextMenu"
+require "MSF/Drag"
 require "ISUI/ISPanelJoypad"
 require "ISUI/ISScrollingListBox"
 require "ISUI/ISButton"
@@ -109,7 +110,7 @@ function U:refresh()
     local preferred,fallback
     local function add(text,row)
         local item=list:addItem(text,row)
-        item.tooltip=row.kind=="section" and (text.."\n"..row.id) or text
+        item.tooltip=(row.kind=="section" and (text.."\n"..row.id) or text).."\n"..getText("UI_MSF_DragHint")
         if (row.kind=="all" and self.selected==nil) or (row.kind=="section" and row.id==self.selected) then fallback=#list.items end
         if self.cursor and self.cursor.kind==row.kind and self.cursor.id==row.id then preferred=#list.items end
     end
@@ -172,6 +173,7 @@ end
 function U.detach(owner)
     local self=owner.msfController;if not self then return end
     if self.contextMenu then self.contextMenu:dispose();self.contextMenu=nil end
+    ModSettingsFolders.Drag.cancel(self)
     if self.search then self.search:unfocus() end
     owner.onKeyPress=self.originalKeyPress;owner.isKeyConsumed=self.originalKeyConsumed
     owner:setWantKeyEvents(self.originalWantKeys==true)
@@ -201,6 +203,7 @@ function U.attach(owner,capture,navWidth,compact)
     nav:addChild(search);self.search=search
     search.target=self
     search.onTextChangeFunction=function(controller,entry)
+        ModSettingsFolders.Drag.cancel(controller)
         controller.query=searchText(entry:getText())
         controller.tree:setYScroll(0);controller:refresh()
     end
@@ -226,6 +229,7 @@ function U.attach(owner,capture,navWidth,compact)
     list:setFont(UIFont.Small,4);list.itemheight=height();nav:addChild(list);self.tree=list
     list:setOnMouseDownFunction(self,U.select)
     list.onRightMouseDown=function(box,x,y)
+        ModSettingsFolders.Drag.cancel(self)
         local item=box.items[box:rowAt(x,y)];self:context(item and item.item)
         return true
     end
@@ -235,6 +239,7 @@ function U.attach(owner,capture,navWidth,compact)
         if current then box:drawRect(0,y,box.width,item.height or box.itemheight,.25,.3,.65,1) end
         return draw(box,y,item,alt)
     end
+    ModSettingsFolders.Drag.attach(self)
     -- Native list arrows invoke the mouse callback; folders must toggle only on A.
     list.onJoypadDirUp=function(box) box.selected=math.max(1,box.selected-1);box:ensureVisible(box.selected);self.cursor=box.items[box.selected] and box.items[box.selected].item end
     list.onJoypadDirDown=function(box) box.selected=math.min(#box.items,box.selected+1);box:ensureVisible(box.selected);self.cursor=box.items[box.selected] and box.items[box.selected].item end

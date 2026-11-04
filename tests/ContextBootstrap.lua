@@ -14,3 +14,6 @@ text.getFontFromEnum=function() return {getLineHeight=function() return 16 end} 
 text.MeasureStringX=function(_,font,value) return #value*8 end
 function getTextManager() return text end
 ModSettingsFolders={Store={},Capture={}}
+
+function UI:isVisible() return self:getIsVisible() end
+function UI:getMouseY() return getMouseY()-self:getAbsoluteY()-self:getYScroll() end

@@ -3,6 +3,26 @@ require "ISUI/ISContextMenu"
 -- Keep menu ownership local, including hit testing and submenu lookup.
 local Menu=ISContextMenu:derive("MSF_ContextMenu")
 ModSettingsFolders.ContextMenu=Menu
+-- Native menu height enables scrolling only above one full screen. Clamp the
+-- resulting position too: submenus are normally anchored next to a parent row.
+function Menu:setY(y)
+    return ISContextMenu.setY(self,math.max(0,math.min(y,math.max(0,getCore():getScreenHeight()-self:getHeight()))))
+end
+function Menu:setX(x)
+    return ISContextMenu.setX(self,math.max(0,math.min(x,math.max(0,getCore():getScreenWidth()-self:getWidth()))))
+end
+function Menu:setWidth(width)
+    ISContextMenu.setWidth(self,width)
+    self:setX(self:getX())
+end
+function Menu:calcHeight()
+    ISContextMenu.calcHeight(self)
+    self:setY(self:getY())
+end
+function Menu:setYScroll(value)
+    local limit=math.max(0,self:getScrollHeight()-self:getScrollAreaHeight())
+    return ISContextMenu.setYScroll(self,math.max(-limit,math.min(0,value)))
+end
 function Menu:getSubMenu(num)
     return self.root.instanceMap[num]
 end

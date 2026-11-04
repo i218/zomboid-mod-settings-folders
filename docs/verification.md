@@ -1,4 +1,4 @@
-# Verification — 0.1.9
+# Verification — 0.1.10
 
 Date: 2026-10-19. Independent mod; installed game files and user configuration were not changed. No live game was launched for these checks.
 
@@ -127,3 +127,22 @@ once per refresh, not repeated for every folder. Tests cover setting labels,
 Unicode labels, sub-checkboxes, distinct mod names, spaced/underscore IDs and
 preservation of pending edits and persisted layout. Metadata resolution still
 rejects ambiguous source IDs. No installer is produced for this release.
+
+
+## Long destination menu and drag/drop (0.1.10)
+
+Native ISContextMenu caps tall menus but anchors submenus to parent rows; explicit
+screen-relative X/Y clamps keep the whole menu onscreen. Scroll offsets are bounded
+to content minus visible scroll area. Native Kahlua menu tests populate 99 choices,
+exercise mouse wheel/limits, select the last choice, and check upward/right-edge
+placement. UI manager/renderer primitives remain test doubles.
+
+Drag defers native selection until release to avoid collapsing the source folder
+on mouse down. A six-pixel threshold distinguishes clicks. Pointer capture keeps
+releases routed to the list; outside release, hidden pages, a lost button release,
+filter changes and detach cancel capture. Sections move to folder/Unfiled targets;
+folders reorder without nesting. Highlights show destinations/insertion positions,
+and time-based bounded edge autoscroll makes offscreen rows reachable. Tests cover
+short clicks, sections, Unfiled, collapsed targets, before/after reordering, invalid
+or outside drops, autoscroll and cancellation. Pending setting controls are reused.
+No game window is opened by these checks; live interaction remains unverified.

@@ -38,9 +38,11 @@ $sources = @(
     (Join-Path $root 'tests/NamesTests.lua'),
     $captureSource,
     (Join-Path $client 'MSF/ContextMenu.lua'),
+    (Join-Path $client 'MSF/Drag.lua'),
     (Join-Path $client 'MSF/UI.lua'),
     (Join-Path $client 'ModSettingsFolders.lua'),
-    (Join-Path $root 'tests/IntegrationTests.lua')
+    (Join-Path $root 'tests/IntegrationTests.lua'),
+    (Join-Path $root 'tests/DragTests.lua')
 )
 if ($SplitTabReference) {
     $reference = Get-Content -LiteralPath $SplitTabReference -Raw
@@ -72,6 +74,7 @@ $menuSources = @(
     (Join-Path $client 'MSF/Model.lua'),
     (Join-Path $client 'MSF/Names.lua'),
     (Join-Path $client 'MSF/ContextMenu.lua'),
+    (Join-Path $client 'MSF/Drag.lua'),
     (Join-Path $client 'MSF/Import.lua'),
     (Join-Path $client 'MSF/UI.lua'),
     (Join-Path $root 'tests/ContextTests.lua')

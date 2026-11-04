@@ -42,6 +42,17 @@ function M.reorder(state,id,delta)
     local j=i+delta;if j<1 or j>#state.folders then return false end
     state.folders[i],state.folders[j]=state.folders[j],state.folders[i];return true
 end
+function M.reorderAt(state,id,target,after)
+    local folder,index=M.find(state,id)
+    local _,destination=M.find(state,target)
+    if target=="unfiled" then destination=#state.folders+1;after=false end
+    if not folder or not destination or id==target then return false end
+    if after then destination=destination+1 end
+    if index<destination then destination=destination-1 end
+    if index==destination then return false end
+    table.remove(state.folders,index);table.insert(state.folders,destination,folder)
+    return true
+end
 -- Kahlua stores Java Unicode strings, not UTF-8 byte arrays. Keep text intact.
 -- Escape only format delimiters; never reconstruct Unicode with string.char().
 local function escape(s) return (s:gsub("%%", "%%25"):gsub("|", "%%7C")) end

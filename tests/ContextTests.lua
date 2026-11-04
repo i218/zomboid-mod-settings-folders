@@ -41,3 +41,28 @@ controller:context({kind='section',id='alpha'},30,40)
 root=controller.contextMenu;root:dispose()
 assert(root.removed and root.instanceMap[1].removed and calls==0)
 print('PASS native context menu: null-player baseline reproduced, section/folder menus, hit testing, callbacks, outside click, gamepad close, disposal and global menu isolation')
+
+-- Native long menu scrolls, moves above the anchor, and reaches its last option.
+local long=F.ContextMenu:create(1200,690,{})
+local selected
+for n=1,99 do long:addOption('Folder '..n,nil,function(_,value) selected=value end,n) end
+long:setY(690)
+assert(long:getY()>=0 and long:getY()+long:getHeight()<=getCore():getScreenHeight(),'long menu extends below screen')
+assert(long:getX()+long:getWidth()<=getCore():getScreenWidth(),'menu extends past right edge')
+assert(long:getScrollHeight()>long:getScrollAreaHeight(),'long menu did not enable native scrolling')
+long:onMouseWheel(1)
+assert(long:getYScroll()<0,'mouse wheel did not scroll')
+long:onMouseWheel(-100000);assert(long:getYScroll()==0,'wheel overscrolled above first folder')
+long:setYScroll(-100000)
+assert(long:getYScroll()==-(long:getScrollHeight()-long:getScrollAreaHeight()),'menu scroll was not clamped')
+long.mouseOver=99;long:ensureVisible()
+local visibleY=long.padTopBottom+long.scrollIndicatorHgt+98*long.itemHgt+long:getYScroll()+long.itemHgt/2
+assert(visibleY>=0 and visibleY<long:getHeight(),'last folder cannot be reached')
+long:onMouseUp(1,visibleY-long:getYScroll())
+assert(selected==99,'last folder callback unreachable')
+long:dispose()
+local small=F.ContextMenu:create(0,700,{})
+for n=1,8 do small:addOption('Folder '..n,nil,nil) end
+assert(small:getY()+small:getHeight()<=getCore():getScreenHeight(),'short menu not repositioned upward')
+small:dispose()
+print('PASS menu boundaries: tall menu scrolling, clamped offsets, last-folder selection and upward/right-edge placement')

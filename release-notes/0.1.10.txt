@@ -1,0 +1,6 @@
+[h1]v0.1.10[/h1]
+[list]
+[*]Fixed long Move to folder menus extending offscreen. Menus reposition inside screen boundaries and support scrolling to every folder.
+[*]Added drag and drop: move sections between folders and reorder folders directly in the list.
+[*]Added destination highlights and automatic scrolling near list edges while dragging. Dropping outside the list cancels the move.
+[/list]
