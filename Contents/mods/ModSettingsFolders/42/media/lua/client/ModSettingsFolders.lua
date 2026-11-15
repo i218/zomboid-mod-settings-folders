@@ -2,7 +2,18 @@ require "OptionScreens/MainOptions"
 require "MSF/UI"
 local F=ModSettingsFolders
 function F.install()
-    if not MainOptions or MainOptions.addModOptionsPanel==F.wrapper then return end
+    if not MainOptions then return end
+    -- The pause-menu screen is constructed later, after gameplay mods can replace
+    -- its builder. Recheck the hook before native create() constructs any controls.
+    if MainOptions.create and MainOptions.create~=F.createWrapper then
+        local create=MainOptions.create
+        F.createWrapper=function(self,...)
+            F.install()
+            return create(self,...)
+        end
+        MainOptions.create=F.createWrapper
+    end
+    if MainOptions.addModOptionsPanel==F.wrapper then return end
     local previous=MainOptions.addModOptionsPanel
     F.wrapper=function(self)
         if self.msfBuilding then return previous(self) end
@@ -28,11 +39,13 @@ function F.install()
             print("[ModSettingsFolders] folder navigation unavailable: "..tostring(controller))
         elseif not controller then
             F.Capture.release(capture);capture.page:setWidth(width)
+        else
+            print("[ModSettingsFolders] folder navigation attached")
         end
     end
     MainOptions.addModOptionsPanel=F.wrapper
-    if not F.colorWrapped then
-        F.colorWrapped=true
+    if F.colorTarget~=MainOptions then
+        F.colorTarget=MainOptions
         local original=MainOptions.onModColorPick
         MainOptions.onModColorPick=function(self,button)
             original(self,button)
@@ -50,3 +63,6 @@ end
 F.install()
 Events.OnGameBoot.Add(F.install)
 Events.OnMainMenuEnter.Add(F.install)
+
+Events.OnCreateUI.Add(F.install)
+Events.OnGameStart.Add(F.install)

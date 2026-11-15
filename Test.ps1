@@ -3,6 +3,7 @@ param(
     [string]$JdkDirectory = $env:JAVA_HOME,
     [string]$SplitTabReference,
     [string]$ModFoldersReference,
+    [string]$EntryOverride,
     [string]$CaptureOverride
 )
 $ErrorActionPreference = 'Stop'
@@ -40,7 +41,7 @@ $sources = @(
     (Join-Path $client 'MSF/ContextMenu.lua'),
     (Join-Path $client 'MSF/Drag.lua'),
     (Join-Path $client 'MSF/UI.lua'),
-    (Join-Path $client 'ModSettingsFolders.lua'),
+    $(if ($EntryOverride) { $EntryOverride } else { Join-Path $client 'ModSettingsFolders.lua' }),
     (Join-Path $root 'tests/IntegrationTests.lua'),
     (Join-Path $root 'tests/DragTests.lua')
 )
@@ -62,6 +63,7 @@ if ($ModFoldersReference) {
 }
 $sources += (Join-Path $root 'tests/ImportTests.lua')
 $sources += (Join-Path $root 'tests/CompatibilityTests.lua')
+$sources += (Join-Path $root 'tests/LifecycleTests.lua')
 & (Join-Path $GameDirectory 'jre64/bin/java.exe') -cp "$jar;$out" KahluaCheck @sources
 if ($LASTEXITCODE) { throw 'Kahlua checks failed' }
 

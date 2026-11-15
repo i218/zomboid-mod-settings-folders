@@ -18,7 +18,7 @@ function getCore() return {getOptionFontSizeReal=function() return testFontSize 
 UIFont={Small=1,Medium=2,Large=3};BUTTON_HGT=26;FONT_HGT_SMALL=16;UI_BORDER_SPACING=8;INITIAL_Y=8
 function getTextManager() return {getFontHeight=function() return 16 end} end
 function updateJoypadFocus(data) if data.focus.onGainJoypadFocus then data.focus:onGainJoypadFocus(data) end end
-Events={OnGameBoot={Add=function() end},OnMainMenuEnter={Add=function() end}}
+Events={OnCreateUI={Add=function() end},OnGameStart={Add=function() end},OnGameBoot={Add=function() end},OnMainMenuEnter={Add=function() end}}
 Joypad={AButton=0,BButton=1,XButton=2,YButton=3,LBumper=4,RBumper=5}
 UI={};UI.__index=UI;local uid=0
 function UI:derive(name) local o={Type=name};setmetatable(o,{__index=self});o.__index=o;return o end

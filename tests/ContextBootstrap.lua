@@ -6,6 +6,7 @@ function setJoypadFocus(player,ui) lastJoypadFocus=ui end
 function getPlayerContextMenu() return nil end
 local core=getCore()
 core.getOptionContextMenuFont=function() return "Small" end
+core.isTutorial=function() return false end
 core.getGameMode=function() return "Sandbox" end
 core.getOptionSingleContextMenu=function() return false end
 function getCore() return core end

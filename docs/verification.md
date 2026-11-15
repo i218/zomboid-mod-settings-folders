@@ -1,4 +1,4 @@
-# Verification — 0.1.10
+# Verification — 0.1.11
 
 Date: 2026-10-19. Independent mod; installed game files and user configuration were not changed. No live game was launched for these checks.
 
@@ -146,3 +146,22 @@ and time-based bounded edge autoscroll makes offscreen rows reachable. Tests cov
 short clicks, sections, Unfiled, collapsed targets, before/after reordering, invalid
 or outside drops, autoscroll and cancellation. Pending setting controls are reused.
 No game window is opened by these checks; live interaction remains unverified.
+
+
+## Pause-menu lifecycle (0.1.11)
+
+Inspected native MainScreen: OnMainMenuEnter calls LoadMainScreenPanelInt(false);
+OnGameStart calls it with true. Both construct mainOptions then call create().
+Previously installation was checked only on boot/main-menu entry. The new create
+wrapper revalidates the builder hook immediately before native controls are built;
+OnCreateUI and OnGameStart also recheck installation. Color-hook ownership tracks
+the actual MainOptions class rather than a process-wide boolean. A successful
+attachment emits one diagnostic line for subsequent runtime verification.
+
+LifecycleTests simulates native create's form-building boundary with the installed
+native Mods builder. A builder replaced after main-menu creation bypasses the old
+entry; -EntryOverride reproduced that expected failure, saved under ignored
+build/tests/pause-before-fix.log. The fix passes the same scenario, repeated/compact
+screens, single form construction, pending edits and native Apply. Actual game UI
+interaction and the user's precise mod load sequence still require runtime checks.
+The fixture now supplies Core.isTutorial(), used by the current native context menu.

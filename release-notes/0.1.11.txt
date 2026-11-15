@@ -1,0 +1,6 @@
+[h1]v0.1.11[/h1]
+[list]
+[*]Fixed folder navigation not attaching reliably to Esc > Options > Mods after entering a game.
+[*]Navigation reconnects before settings controls are created, preserving pending edits and native Apply behavior.
+[*]Includes scrolling destination menus and drag-and-drop section moves and folder reordering from v0.1.10.
+[/list]
