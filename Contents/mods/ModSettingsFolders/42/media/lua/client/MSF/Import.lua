@@ -76,7 +76,14 @@ function I.decode(text)
     return source
 end
 function I.read()
-    local reader=getFileReader(I.file,false);if not reader then return nil,"missing" end
+    local reader
+    if type(getModStorage)=="function" then
+        -- The native reader checks our storage first, then the legacy Lua directory.
+        reader=getModStorage():reader(I.file)
+    else
+        reader=getFileReader(I.file,false)
+    end
+    if not reader then return nil,"missing" end
     local ok,text=pcall(function()
         local lines={};local size=0
         while true do

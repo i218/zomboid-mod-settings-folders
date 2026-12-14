@@ -1,0 +1,4 @@
+[h1]v0.1.12[/h1]
+[list]
+[*]Build 42.23: import a ModFolders.cfg copy from Mod Settings Folders storage. The import menu explains where to place it. Legacy Lua/ModFolders.cfg imports still work.
+[/list]

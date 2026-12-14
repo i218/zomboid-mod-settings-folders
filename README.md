@@ -31,6 +31,8 @@ When ModFolders is installed, **Import settings from... → ModFolders** appears
 below New folder. It reads the saved `ModFolders.cfg` once, on request, and never
 writes to that mod or its configuration. Mod setting values are not imported.
 
+On Build 42.23, copy ModFolders.cfg from mod_storage/modfolders/ to mod_storage/modsettingsfolders/ in your Zomboid user directory. Create the destination folder if needed, then import again. Without a copy, the legacy Lua/ModFolders.cfg remains supported.
+
 Folders with the same name (ignoring case) merge. Folders sharing an assigned
 settings section also merge transitively, retaining the earliest existing local
 folder's name, order and collapse state. Other local assignments remain intact.

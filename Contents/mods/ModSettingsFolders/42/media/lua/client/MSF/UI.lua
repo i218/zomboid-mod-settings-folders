@@ -30,8 +30,15 @@ end
 function U:importFolders()
     local I=ModSettingsFolders.Import
     if not I.available() then return end
-    local ok,source=pcall(I.read)
-    if not ok or not source then U.message("UI_MSF_ImportFailed");return end
+    local ok,source,reason=pcall(I.read)
+    if not ok or not source then
+        if ok and reason=="missing" and type(getModStorage)=="function" then
+            U.message("UI_MSF_ImportCopyHelp")
+        else
+            U.message("UI_MSF_ImportFailed")
+        end
+        return
+    end
     local candidate,report=I.merge(self.state,source,self.capture.groups)
     if not candidate then U.message("UI_MSF_ImportLimit");return end
     local saved=S.save(candidate)
@@ -43,6 +50,11 @@ function U:importMenu()
     if self.contextMenu then self.contextMenu:dispose() end
     self.contextMenu=ModSettingsFolders.ContextMenu:create(self.importButton:getAbsoluteX(),self.importButton:getAbsoluteY()+self.importButton:getHeight(),self.tree)
     self.contextMenu:addOption("ModFolders",self,U.importFolders)
+    if type(getModStorage)=="function" then
+        self.contextMenu:addOption(getText("UI_MSF_ImportCopyHelpTitle"),self,function()
+            U.message("UI_MSF_ImportCopyHelp")
+        end)
+    end
 end
 function U:newFolder()
     self:prompt(nil)

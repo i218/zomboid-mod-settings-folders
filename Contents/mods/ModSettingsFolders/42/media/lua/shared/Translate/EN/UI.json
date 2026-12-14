@@ -15,6 +15,8 @@
   "UI_MSF_SearchHint": "Search section, setting or mod names and mod IDs in all folders (Ctrl+F). Spaces also match underscores.",
   "UI_MSF_Import": "Import settings from...",
   "UI_MSF_ImportHint": "Merge folders from ModFolders. The source mod and its configuration remain unchanged.",
+  "UI_MSF_ImportCopyHelpTitle": "Where to put ModFolders.cfg",
+  "UI_MSF_ImportCopyHelp": "In your Zomboid user folder, copy ModFolders.cfg from mod_storage/modfolders/ to mod_storage/modsettingsfolders/. Create the destination folder if needed, then import again. The copy takes priority over the old file in Lua/.",
   "UI_MSF_ImportFailed": "Could not read ModFolders folders. The source file may be missing, damaged or unsupported. Your layout is unchanged.",
   "UI_MSF_ImportLimit": "The merged layout exceeds the folder or section limits. Your layout is unchanged.",
   "UI_MSF_Imported": "Import complete. New folders: %1. Merged folders: %2. Matched sections: %3. Mods without a unique settings match: %4.",
